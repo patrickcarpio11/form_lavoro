@@ -7,24 +7,26 @@ class Program
 {
     static void Main()
     {
-        string filePath = "C:/Documenti/Conversione.xlsx"; 
+        string filePath = "C:/Documenti/Conversione.xlsx";
 
         // 1. CREAZIONE E SCRITTURA DEL FILE EXCEL
         using (var workbook = new XLWorkbook())
         {
             var worksheet = workbook.Worksheets.Add("Conversione binaria a esadecima");
             int scelta;
-            worksheet.Cell(6, 6).Value= "Decimale";
+            worksheet.Cell(6, 6).Value = "Decimale";
             worksheet.Cell(6, 8).Value = "Esadecimale";
             worksheet.Cell(1, 4).Value = "Numero binario";
-
+            worksheet.Cell(9, 3).Value = "Numero Esadecimale";
+            worksheet.Cell(9, 6).Value = "Esadecimale";
+            worksheet.Cell(9, 8).Value = "Binario";
 
             Console.WriteLine("Scegli cosa vuoi fare (inserisci l'opzione con il rispettivo numero) : ");
             Console.WriteLine("1)Conversione da binario a decimale a esadecimale ");
             Console.WriteLine("2)Conversione da esadecimale a binario");
-            
-            scelta=Convert.ToInt32(Console.ReadLine()); 
-            if(scelta==1)
+
+            scelta = Convert.ToInt32(Console.ReadLine());
+            if (scelta == 1)
             {
                 for (int i = 1; i < 9; i++)
                 {
@@ -55,17 +57,24 @@ class Program
                 worksheet.Cell(7, 8).Value = esadecimale;
 
                 Console.WriteLine("Il numero in esadecimale è : " + esadecimale);
-            }else if (scelta == 2)
+            }
+            else if (scelta == 2)
             {
-                for (int j = 0; j < 2; j++)
+                string esadecimaleF = "";
+                for (int j = 2; j < 4; j++)
                 {
-                    Console.WriteLine("inserisci la lettera in esadecimale");
+                    string esadecimale2;
+                    Console.WriteLine("inserisci la cifra  in esadecimale" + (j - 1));
+                    esadecimale2 = Console.ReadLine() ?? "";
+                    worksheet.Cell(10, j).Value = esadecimale2;
+                    esadecimaleF = esadecimaleF + esadecimale2;
 
                 }
+                worksheet.Cell(10, 6).Value = esadecimaleF;
+                worksheet.Cell(10, 6).FormulaA1 = "=HEX2BIN(F10)";
             }
-          
-            
-            workbook.SaveAs(filePath);
         }
+       
+        workbook.SaveAs(filePath);
     }
 }
